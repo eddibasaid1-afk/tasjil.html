@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سعيد - كورس لتعلم البرمجة</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:16px;gap:14px;overflow-x:hidden}
+body:before{content:"";position:fixed;width:320px;height:320px;background:#7c3aed;border-radius:50%;filter:blur(110px);opacity:.55;top:-80px;right:-60px}
+body:after{content:"";position:fixed;width:300px;height:300px;background:#06b6d4;border-radius:50%;filter:blur(110px);opacity:.45;bottom:-80px;left:-60px}
+#banner{position:relative;z-index:1;width:min(94vw,560px);background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6);font-size:23px;font-weight:bold;padding:14px;border-radius:18px;text-align:center;margin-top:14px}
+.card{position:relative;z-index:1;width:min(94vw,560px);background:rgba(255,255,255,.08);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:26px 20px;text-align:center}
+.logo{width:82px;height:82px;margin:auto;border-radius:24px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:42px}
+h1{font-size:28px;margin:12px 0 6px}
+h2{font-size:24px;margin-bottom:12px}
+p{color:#dbeafe;line-height:1.8;margin-bottom:16px}
+.googleBtn{width:100%;padding:16px;border:0;border-radius:16px;background:#fff;color:#111827;font-size:17px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.gIcon{width:28px;height:28px;border-radius:50%;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold}
+#accounts{display:none;margin-top:16px;text-align:right}
+.account{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:17px;padding:14px;margin:8px 0;display:flex;gap:12px;align-items:center;cursor:pointer}
+.avatar{width:48px;height:48px;flex:none;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ec4899);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px}
+.account span{color:#bfdbfe;font-size:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.userBox{display:flex;align-items:center;gap:10px;text-align:right}
+.logoutBtn{border:0;padding:11px 16px;border-radius:50px;background:linear-gradient(90deg,#ef4444,#ec4899);color:#fff;font-weight:bold;cursor:pointer}
+#home,.lessonPage{display:none;width:min(94vw,560px);position:relative;z-index:1}
+.lesson{width:100%;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:18px;margin:10px 0;text-align:right;font-size:18px;cursor:pointer;color:#fff}
+code{display:block;background:rgba(0,0,0,.55);border-radius:13px;padding:15px;margin:12px 0;text-align:left;direction:ltr;color:#7ee787;white-space:pre-wrap}
+.btn{width:100%;padding:14px;margin:8px 0;border:0;border-radius:14px;background:linear-gradient(90deg,#06b6d4,#8b5cf6);color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.back{background:rgba(255,255,255,.14)}
+#result,#clock,#typing{background:rgba(0,0,0,.35);border-radius:13px;padding:16px;margin:12px 0;font-size:19px;min-height:55px}
+#clock{font-size:38px;font-weight:bold;color:#fbbf24;direction:ltr}
+#typing{text-align:left;direction:ltr;color:#7ee787;font-family:monospace;white-space:pre-wrap}
+input{width:100%;padding:14px;border-radius:13px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#fff;font-size:17px;margin:8px 0;outline:none}
+</style>
+</head>
+<body>
+<div id="banner">👑 سعيد - كورس لتعلم البرمجة 🐍</div>
+
+<div class="card" id="loginCard">
+  <div class="logo">💻</div>
+  <h1>مرحبا بيك 👋</h1>
+  <p>تعلم البرمجة خطوة بخطوة<br>سجل الدخول باش تبدا الدروس</p>
+  <button class="googleBtn" onclick="document.getElementById('accounts').style.display='block'">
+    <span class="gIcon">G</span> Continue with Google
+  </button>
+  <div id="accounts">
+    <p style="margin:12px 0 4px">اختار الحساب ديالك</p>
+    <div class="account" onclick="login('سعيد','said@gmail.com')">
+      <div class="avatar">S</div>
+      <div><b>سعيد</b><br><span>said@gmail.com</span></div>
+    </div>
+    <div class="account" onclick="showOther()">
+      <div class="avatar" style="background:linear-gradient(135deg,#06b6d4,#22c55e)">＋</div>
+      <div><b>استعمل حساب آخر</b><br><span>دخل الاسم والإيميل ديالك</span></div>
+    </div>
+    <div id="otherBox" style="display:none;margin-top:12px">
+      <input id="otherName" placeholder="الاسم ديالك">
+      <input id="otherEmail" placeholder="example@gmail.com" style="direction:ltr;text-align:left">
+      <button class="btn" onclick="loginOther()">▶ دخول بهاد الحساب</button>
+    </div>
+  </div>
+</div>
+
+<div id="home">
+  <div class="card">
+    <div class="topbar">
+      <div class="userBox">
+        <div class="avatar" id="userAvatar">S</div>
+        <div><b id="welcome"></b><br><span id="userEmail" style="color:#bfdbfe;font-size:14px"></span></div>
+      </div>
+      <button class="logoutBtn" onclick="logout()">خروج ⎋</button>
+    </div>
+    <p style="margin-top:16px">اختار درس واضغط عليه ▶</p>
+  </div>
+  <button class="lesson" onclick="openLesson(1)">🐍 الدرس 1: Python للمبتدئين ▶</button>
+  <button class="lesson" onclick="openLesson(2)">⏰ الدرس 2: صوب ساعة بـ Python ▶</button>
+  <button class="lesson" onclick="openLesson(3)">⌨️ الدرس 3: الكود كيتكتب بوحدو ▶</button>
+  <button class="lesson" onclick="openLesson(4)">🌐 الدرس 4: HTML و CSS ▶</button>
+</div>
+
+<div class="lessonPage card" id="lesson1">
+  <h2>🐍 الدرس 1: Python</h2>
+  <p>باش تطبع شي حاجة كنستعملو print</p>
+  <code>print("Salam Said")</code>
+  <input id="myName" placeholder="كتب الاسم ديالك">
+  <button class="btn" onclick="runPython()">▶ تشغيل الكود</button>
+  <div id="result">النتيجة غادي تبان هنا</div>
+  <button class="btn back" onclick="goHome()">⬅ رجوع للدروس</button>
+</div>
+
+<div class="lessonPage card" id="lesson2">
+  <h2>⏰ الدرس 2: الساعة</h2>
+  <code>import time
+print(time.strftime("%H:%M:%S"))</code>
+  <div id="clock">00:00:00</div>
+  <button class="btn back" onclick="goHome()">⬅ رجوع للدروس</button>
+</div>
+
+<div class="lessonPage card" id="lesson3">
+  <h2>⌨️ الدرس 3: الكود كيتكتب بوحدو</h2>
+  <div id="typing">اضغط تشغيل...</div>
+  <button class="btn" onclick="typeCode()">▶ تشغيل</button>
+  <button class="btn back" onclick="goHome()">⬅ رجوع للدروس</button>
+</div>
+
+<div class="lessonPage card" id="lesson4">
+  <h2>🌐 الدرس 4: HTML و CSS</h2>
+  <code>&lt;h1&gt;Salam&lt;/h1&gt;
+h1{color:gold}</code>
+  <button class="btn" onclick="changeColor()">🎨 بدل اللون</button>
+  <h1 id="demoTitle">Salam Said 👑</h1>
+  <button class="btn back" onclick="goHome()">⬅ رجوع للدروس</button>
+</div>
+
+<script>
+function login(name,email){
+  document.getElementById('loginCard').style.display='none';
+  document.getElementById('home').style.display='block';
+  document.getElementById('welcome').textContent='مرحبا '+name+' 👋';
+  document.getElementById('userEmail').textContent=email;
+  document.getElementById('userAvatar').textContent=name.charAt(0).toUpperCase();
+  localStorage.setItem('saidUserV2',JSON.stringify({name:name,email:email}));
+}
+function showOther(){document.getElementById('otherBox').style.display='block'}
+function loginOther(){
+  var name=document.getElementById('otherName').value.trim();
+  var email=document.getElementById('otherEmail').value.trim();
+  if(!name||!email.includes('@')){alert('دخل الاسم وإيميل صحيح');return}
+  login(name,email);
+}
+function logout(){localStorage.removeItem('saidUserV2');location.reload()}
+function openLesson(n){
+  document.getElementById('home').style.display='none';
+  document.querySelectorAll('.lessonPage').forEach(function(e){e.style.display='none'});
+  document.getElementById('lesson'+n).style.display='block';
+  window.scrollTo(0,0);
+}
+function goHome(){
+  document.querySelectorAll('.lessonPage').forEach(function(e){e.style.display='none'});
+  document.getElementById('home').style.display='block';
+}
+function runPython(){
+  var name=document.getElementById('myName').value.trim()||'Said';
+  document.getElementById('result').textContent='Salam '+name+' 👑🔥';
+}
+setInterval(function(){
+  document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB');
+},1000);
+var timer;
+function typeCode(){
+  var text='print("Salam Said")\nfor i in range(5):\n    print(i)';
+  var box=document.getElementById('typing');box.textContent='';
+  clearInterval(timer);var i=0;
+  timer=setInterval(function(){
+    box.textContent+=text[i];i++;
+    if(i>=text.length)clearInterval(timer);
+  },70);
+}
+var colors=['#fbbf24','#22c55e','#38bdf8','#f472b6','#fff'];var c=0;
+function changeColor(){c=(c+1)%colors.length;document.getElementById('demoTitle').style.color=colors[c]}
+try{
+  var saved=localStorage.getItem('saidUserV2');
+  if(saved){var u=JSON.parse(saved);login(u.name,u.email)}
+}catch(e){localStorage.removeItem('saidUserV2')}
+</script>
+</body>
+</html>
